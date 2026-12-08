@@ -15,7 +15,7 @@ An interactive agricultural marketplace website that connects farmers with buyer
 
 1. **Intro:** a short logo reveal (with an optional intro video) that can be skipped.
 2. **Hero category carousel:** five categories (Fresh Produce, Grains & Cereals, Dairy & Animal Products, Poultry & Livestock, Farm Inputs & Supplies) shown as 3D baskets on an arc. Change category by dragging, clicking, using the Next button, the left and right arrow keys, or autoplay. The new category colour expands from behind the centre basket.
-3. **How Mkulima Works:** a pinned, scroll-driven section with four steps. The basket rotates between steps, then a one-time storm of produce sprites plays.
+3. **How Mkulima Works:** a horizontal, scroll-driven section with four steps. Scrolling down slides the steps from side to side; the step buttons also jump between them.
 4. **Marketplace:** filterable product cards with a demo cart. The selected basket lands exactly on the card for its category.
 5. **Join Mkulima:** separate paths for farmers and buyers (the farmer path is a placeholder popup for now).
 

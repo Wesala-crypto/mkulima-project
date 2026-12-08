@@ -38,18 +38,18 @@ nav{position:fixed;left:0;right:0;top:-120px;z-index:6;display:flex;justify-cont
 .out .l{animation:lo .22s forwards}@keyframes lo{to{opacity:0;transform:translateY(-40%)}}
 .nx{position:absolute;right:4vw;top:50%;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;pointer-events:auto;transition:transform .2s;color:var(--forest)}.nx:hover{transform:scale(1.08)}.nx:active{transform:scale(.94)}
 .ap{position:absolute;left:4vw;bottom:4vh;z-index:4;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.75);font-size:12px;font-weight:600;opacity:0;transition:opacity .9s}.go .ap{opacity:1}
-/* pin */
-.pin{position:relative;z-index:1;height:calc(var(--H)*5);background:var(--flav)}
-.frame{position:sticky;top:0;height:var(--H);overflow:hidden;z-index:1}.dark{position:absolute;inset:0;background:#0b1a12;opacity:0}
-.num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:min(52vw,70vh);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.5)}
-#pinfg{position:fixed;inset:0;z-index:3;opacity:0;pointer-events:none;color:var(--ink)}
-#ph{position:absolute;left:0;right:0;top:12vh;text-align:center;font-size:min(7.5vw,12vh);padding:0 3vw}
-#pc{position:absolute;left:0;right:0;bottom:6vh;text-align:center;font-weight:600;padding:0 6vw}
-#ph,#pc{transition:opacity .25s,transform .25s}.o{opacity:0;transform:translateY(-24px)}
-.ics{position:absolute;left:0;right:0;bottom:14vh;display:flex;justify-content:center;gap:14px}
+/* how it works: horizontal, scroll-driven */
+.hiw{position:relative;z-index:1;background:var(--flav)}
+.hiw-sticky{position:sticky;top:0;height:var(--H,100vh);overflow:hidden}
+.hiw-track{display:flex;height:100%;will-change:transform}
+.hp{flex:0 0 100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:0 6vw 16vh;color:var(--ink)}
+.hp .num{font-size:min(30vw,22vh);color:transparent;-webkit-text-stroke:2px rgba(24,51,38,.35);line-height:.8}
+.hp h2{font-size:min(7.5vw,12vh);color:var(--forest)}
+.hp p{max-width:560px;font-weight:600;font-size:clamp(16px,1.6vw,20px)}
+.hiw .ics{position:absolute;left:0;right:0;bottom:6vh;display:flex;justify-content:center;gap:14px}
 .ics button{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;pointer-events:auto;transition:all .3s}.ics button.on{background:var(--cream)}
 .ics svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#storm i{position:absolute;left:50%;top:50%;font-style:normal;opacity:0}
+
 /* shop */
 #shop{position:relative;z-index:1;background:var(--cream);padding:14vh 4vw 12vh}
 #shop h2{font-size:clamp(44px,9vw,140px);color:var(--forest)}#shop .cap{max-width:560px;margin:20px 0 28px;color:#44594b}
@@ -71,15 +71,15 @@ dialog{border:0;border-radius:24px;padding:28px;max-width:min(92vw,460px);color:
  nav{padding-left:16px;padding-right:16px}.pill{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:7}.pill a{padding:9px 11px;font-size:12px}
  .sell{padding:9px 12px;font-size:13px}.hc{padding:84px 16px 92px}.hc h1{font-size:8vw}.bt p{font-size:14px}
  .nx{position:static;align-self:flex-end;width:52px;height:52px}.cnt{left:auto;right:16px;top:86px;transform:none;font-size:56px}.ap{bottom:auto;top:90px;left:16px;font-size:11px;padding:6px 10px}
- .spr{display:none}#ph{font-size:7.4vw;top:11vh}.ics{bottom:16vh}.ics button{width:48px;height:48px}
+ .spr{display:none}.ics{bottom:16vh}.ics button{width:48px;height:48px}
  #grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}.card{flex:0 0 78vw;scroll-snap-align:center}
  .chips{flex-wrap:nowrap;overflow-x:auto}.chip{white-space:nowrap}.jg{grid-template-columns:1fr}.jc .btn{align-self:stretch;text-align:center}
 }
 @media(max-width:359px){.bn{display:none}.pill a{padding:8px 8px;font-size:11px}.hc h1{font-size:7vw}}
 @media(max-height:430px) and (orientation:landscape){.hc{padding-top:64px}.hc h1{display:none}.bt p{display:none}.nx{top:45%}}
 
-.sin{animation:sin .35s var(--ease)}@keyframes sin{from{opacity:0;transform:translateY(24px)}}
-.ics button{pointer-events:none!important}#pinfg.live .ics button{pointer-events:auto!important}
+
+
 
 .pill{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.88)!important}
 #gl{will-change:transform}
