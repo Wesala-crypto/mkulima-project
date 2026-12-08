@@ -2,6 +2,7 @@ import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createEngine} from './engine.js';
 import {CATS,DATA,STEPS} from './data.js';
 const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const bg=c=>`linear-gradient(135deg,${CATS[c].c},#fff 160%)`;
 const Logo=({s=30})=><svg width={s} height={s} viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#173F2C"/><path d="M24 38V22M24 24c-7 0-10-5-10-10 7 0 10 3 10 10zM24 28c0-5 3-8 10-8 0 5-3 8-10 8z" fill="#82AD72" stroke="#82AD72" strokeWidth="1.5"/></svg>;
 const ICONS=[<path d="M12 21v-8M12 13c-4 0-6-3-6-6 4 0 6 2 6 6zM12 15c0-3 2-5 6-5 0 3-2 5-6 5z"/>,<><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></>,<path d="M4 5h16v11H9l-5 4z"/>,<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>];
@@ -21,11 +22,33 @@ function Intro({onDone}){
   <button id="skip" onClick={()=>fin.current&&fin.current()}>Skip intro</button>
   <div className={'lg'+(lg?' on':'')}><Logo s="1.1em"/><b>Mkulima</b></div></div>}
 
+/* Four full-width panels that slide sideways as the page scrolls down through a tall sticky section. */
+function HowItWorks({sref}){
+ const [step,setStep]=useState(0),N=STEPS.length,wrap=useRef(),frame=useRef(),track=useRef();
+ useEffect(()=>{
+  const sync=()=>{const w=wrap.current,f=frame.current,t=track.current;if(!w||!f||!t)return;
+   const range=w.offsetHeight-innerHeight,p=range>0?cl(-w.getBoundingClientRect().top/range):0;
+   t.style.transform=`translate3d(${-p*(N-1)*f.clientWidth}px,0,0)`;
+   const i=Math.round(p*(N-1));setStep(s=>s===i?s:i)};
+  sync();addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);
+  return()=>{removeEventListener('scroll',sync);removeEventListener('resize',sync)}},[N]);
+ const toStep=i=>{const w=wrap.current;if(!w)return;const top=w.getBoundingClientRect().top+scrollY;scrollTo({top:top+i*innerHeight,behavior:RM?'auto':'smooth'})};
+ return <section id="how-it-works" ref={el=>{wrap.current=el;if(sref)sref.current=el}} className="hiw" style={{height:`calc(var(--H, 100vh) * ${N})`}} aria-label="How Mkulima works">
+  <div className="hiw-sticky" ref={frame}>
+   <div className="hiw-track" ref={track}>
+    {STEPS.map((s,i)=><div className="hp" key={i} aria-hidden={i!==step}>
+     <div className="num disp" aria-hidden="true">0{i+1}</div>
+     <h2 className="disp">{s[0][0]}<br/>{s[0][1]}</h2>
+     <p>{s[1]}</p></div>)}
+   </div>
+   <div className="ics" role="group" aria-label="Steps">{STEPS.map((s,i)=><button key={i} className={i===step?'on':''} aria-label={`Step ${i+1}: ${s[0].join(' ')}`} onClick={()=>toStep(i)}><svg viewBox="0 0 24 24">{ICONS[i]}</svg></button>)}</div>
+  </div></section>}
+
 export default function App(){
- const [entered,setEntered]=useState(false),[sel,setSel]=useState(0),[shown,setShown]=useState(0),[out,setOut]=useState(false),[step,setStep]=useState(0),[act,setAct]=useState(0);
+ const [entered,setEntered]=useState(false),[sel,setSel]=useState(0),[shown,setShown]=useState(0),[out,setOut]=useState(false),[act,setAct]=useState(0);
  const [auto,setAuto]=useState(!RM),[flt,setFlt]=useState(-1),[cart,setCart]=useState({}),[modal,setModal]=useState(null),[msg,setMsg]=useState(''),[bump,setBump]=useState(false);
- const eng=useRef(),R={gl:useRef(),hero:useRef(),pin:useRef(),frame:useRef(),shop:useRef(),join:useRef(),stage:useRef(),rev:useRef(),fg:useRef(),dark:useRef(),storm:useRef(),grid:useRef(),cat:useRef(),ind:useRef(),cartB:useRef(),dlg:useRef()},linkR=useRef([]);
- useEffect(()=>{const e=createEngine({canvas:R.gl.current,hero:R.hero.current,pin:R.pin.current,frame:R.frame.current,shop:R.shop.current,stage:R.stage.current,rev:R.rev.current,fg:R.fg.current,dark:R.dark.current,storm:R.storm.current,grid:R.grid.current,secs:[R.hero.current,R.pin.current,R.shop.current,R.join.current],cats:CATS.map(c=>c.c),rm:RM,onSel:setSel,onStep:setStep,onNav:setAct});eng.current=e;return()=>e.destroy()},[]);
+ const eng=useRef(),R={gl:useRef(),hero:useRef(),pin:useRef(),shop:useRef(),join:useRef(),stage:useRef(),rev:useRef(),grid:useRef(),cat:useRef(),ind:useRef(),cartB:useRef(),dlg:useRef()},linkR=useRef([]);
+ useEffect(()=>{const e=createEngine({canvas:R.gl.current,hero:R.hero.current,shop:R.shop.current,stage:R.stage.current,rev:R.rev.current,grid:R.grid.current,secs:[R.hero.current,R.pin.current,R.shop.current,R.join.current],cats:CATS.map(c=>c.c),rm:RM,onSel:setSel,onNav:setAct});eng.current=e;return()=>e.destroy()},[]);
  const onDone=()=>{document.body.classList.remove('locked');setEntered(true);eng.current&&eng.current.start()};
  useEffect(()=>{if(shown===sel)return;if(RM){setShown(sel);return}setOut(true);const t=setTimeout(()=>{setShown(sel);setOut(false)},230);return()=>clearTimeout(t)},[sel]);
  useLayoutEffect(()=>{const fit=()=>{const W=innerWidth,H=innerHeight,nm=CATS[shown].n,mx=Math.max(...nm.split(' ').map(w=>w.length));R.cat.current.style.setProperty('--fs',Math.min(H*.16,W*.9/(mx*.8),W*.92*(W<820?3:2)/(nm.length*.8),170)+'px')};fit();addEventListener('resize',fit);return()=>removeEventListener('resize',fit)},[shown]);
@@ -35,7 +58,6 @@ export default function App(){
  useEffect(()=>{const d=R.dlg.current;if(modal&&!d.open)d.showModal()},[modal]);
  const openModal=(title,body)=>setModal({title,body});
  const farmer=()=>openModal('Sell on Mkulima',<><p>Seller registration isn’t connected in this demo, so nothing is submitted and no account is created.</p><p>Replace this with your real sign-up destination.</p></>);
- const toStep=i=>{const top=R.pin.current.getBoundingClientRect().top+scrollY;scrollTo({top:top+[.02,.27,.47,.67][i]*(R.pin.current.offsetHeight-innerHeight),behavior:RM?'auto':'smooth'})};
  const addCart=(d,card)=>{const done=()=>{setCart(c=>({...c,[d.id]:(c[d.id]||0)+1}));setMsg(`${d.name} added to demo cart. ${count+1} item${count?'s':''}.`)};
   const em=card.querySelector('.em');if(RM||getComputedStyle(em).opacity<.5){done();return}
   const a=em.getBoundingClientRect(),b=R.cartB.current.getBoundingClientRect(),c=em.cloneNode(true);
@@ -70,13 +92,7 @@ export default function App(){
   <button className="ap" aria-pressed={auto} onClick={()=>{eng.current.setAuto(!auto);setAuto(!auto)}}>Autoplay: {auto?'on':'off'}</button>
  </section>
 
- <section id="how-it-works" className="pin" ref={R.pin} aria-label="How Mkulima works">
-  <div className="frame" ref={R.frame}><div className="dark" ref={R.dark}/><div className="num disp" aria-hidden="true">0{step+1}</div></div></section>
- <div id="pinfg" ref={R.fg}>
-  <h2 className="disp sin" id="ph" key={'h'+step}>{STEPS[step][0][0]}<br/>{STEPS[step][0][1]}</h2>
-  <div id="storm" ref={R.storm} aria-hidden="true"/>
-  <div className="ics" role="group" aria-label="Steps">{STEPS.map((s,i)=><button key={i} className={i===step?'on':''} aria-label={`Step ${i+1}: ${s[0].join(' ')}`} onClick={()=>toStep(i)}><svg viewBox="0 0 24 24">{ICONS[i]}</svg></button>)}</div>
-  <p id="pc" className="sin" key={'c'+step}>{STEPS[step][1]}</p></div>
+ <HowItWorks sref={R.pin}/>
 
  <section id="shop" ref={R.shop} aria-labelledby="sh">
   <h2 className="disp" id="sh">Explore<br/>the market</h2>
