@@ -36,7 +36,7 @@ export function createEngine(o){
   const hr=hero.getBoundingClientRect(),sh=shop.getBoundingClientRect();
   /* baskets fade out as the hero scrolls away, so none appear in How It Works */
   const hv=cl((hr.bottom-H*.35)/(H*.25));
-  bus.acard=grid.querySelector(`.card[data-c="${sel}"]`);
+ bus.acard=null;
   if(renderer){const tC=sm((H-sh.top)/(H*.9));
    ct.x+=(bus.ctT.x-ct.x)*.15;ct.y+=(bus.ctT.y-ct.y)*.15;
    const ac=bus.acard;let C=null;if(ac){const ir=ac.querySelector('.img').getBoundingClientRect();C={x:ir.left+ir.width/2,y:ir.top+ir.height/2,h:ir.height*.82,ry:4*Math.PI+ct.y,rx:.15+ct.x,rz:0,z:0,op:1,shadow:1}}
