@@ -17,7 +17,7 @@ export const DATA=[
 ['Watermelons','🍉','fresh-watermelon-fruits.webp'],['Grapes','🍇','fresh-grapes.webp'],['Strawberries','🍓','fresh-ripe-strawberries.webp'],['Avocados','🥑','fresh-avocado.webp'],['Papayas','🍈','fresh-papayas.webp'],
 ['Passion fruit','🟣','fresh-purple-passion-fruits.webp'],['Guavas','🍐','fresh-red-guavas.webp'],['Pawpaws','🍈','pawpaw-ripe-fruit.webp'],['Lemons','🍋','fresh-ripe-lemons.webp'],['Limes','🍋','fresh-lime.webp'],
 ['Coconuts','🥥','fresh-green-coconuts.webp'],['Pears','🍐','fresh-pears.webp'],['Peaches','🍑','fresh-peaches.webp'],['Cherries','🍒','fresh-cherry-fruits.webp'],['Blueberries','🫐','fresh-blueberries.webp'],
-['Kiwi fruit','🥝','fresh-kiwi-fruit.webp'],['Pomegranates','🍎','fresh-and-juicy-pomegranates.webp'],['Dates','🌴','Dates.webp'],['Jackfruit','🍈','fresh-jackfruit.webp'],['Lychees','🍒','fresh-lychee.webp'],
+['Kiwi fruit','🥝','fresh-kiwi-fruit.webp'],['Pomegranates','🍎','fresh-and-juicy-pomegranate.webp'],['Dates','🌴','Dates.webp'],['Jackfruit','🍈','fresh-jackfruit.webp'],['Lychees','🍒','fresh-lychee.webp'],
 ['Tamarind','🌰','fresh-tamarind.webp'],['Dragon fruit','🌵','dragon-fruit.webp'],['Plums','🍑','fresh-plums.webp']
 ]),
 
