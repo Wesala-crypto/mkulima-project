@@ -77,6 +77,7 @@ export default function App(){
   <a className="brand" href="#market"><Logo/><span className="bn">Mkulima</span></a>
   <div className="pill"><i className="ind" ref={R.ind}/>{[['market','Home'],['how-it-works','How It Works'],['shop','Marketplace'],['join','Join Mkulima']].map(([h,t],i)=><a key={h} href={'#'+h} ref={el=>linkR.current[i]=el}>{t}</a>)}</div>
   <div className="nr"><button className="sell" onClick={farmer}>Sell on Mkulima</button>
+  <button className="login" onClick={()=>navigate('/login')}>Log in</button>
    <button className="cart" ref={R.cartB} aria-label="Demo cart" onClick={()=>openModal('Demo cart',count?<>{names.map(n=><p key={n}>{n}</p>)}<p>Checkout isn’t available in this demo.</p></>:<p>Your demo cart is empty. Checkout isn’t available in this demo.</p>)}>
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h3l2 11h10l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span className={'bd'+(bump?' bump':'')}>{count}</span></button></div>
  </nav>
