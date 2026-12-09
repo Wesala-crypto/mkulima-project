@@ -20,18 +20,49 @@ export default function FarmerSignup() {
     console.log({ ...form, role: "farmer" }); // replaced by signup() later
   };
 
-  return (
-    <form onSubmit={handleSubmit}>
-      <h2>Create your farmer account</h2>
-      <input name="name" placeholder="Full name" onChange={handleChange} required />
-      <input name="email" type="email" placeholder="Email" onChange={handleChange} required />
-      <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
-      <input name="phone" placeholder="Phone / WhatsApp (07...)" onChange={handleChange} required />
-      <input name="county" placeholder="County" onChange={handleChange} required />
-      <input name="farmName" placeholder="Farm name (optional)" onChange={handleChange} />
-      <input name="produce" placeholder="What do you grow or keep?" onChange={handleChange} />
-      {error && <p>{error}</p>}
-      <button type="submit">Sign up as a farmer</button>
-    </form>
+   return (
+    <main className="auth">
+      <div className="auth-card">
+        <a href="/" className="mono">← Back to Mkulima</a>
+        <h1 className="disp">Sell on Mkulima</h1>
+        <p className="sub">Create your farmer account and reach buyers across Kenya.</p>
+        <form onSubmit={handleSubmit}>
+          <div className="field">
+            <label htmlFor="name">Full name</label>
+            <input id="name" name="name" onChange={handleChange} required />
+          </div>
+          <div className="field">
+            <label htmlFor="email">Email</label>
+            <input id="email" name="email" type="email" onChange={handleChange} required />
+          </div>
+          <div className="field">
+            <label htmlFor="password">Password</label>
+            <input id="password" name="password" type="password" onChange={handleChange} required />
+          </div>
+          <div className="row">
+            <div className="field">
+              <label htmlFor="phone">Phone / WhatsApp</label>
+              <input id="phone" name="phone" type="tel" placeholder="07..." onChange={handleChange} required />
+            </div>
+            <div className="field">
+              <label htmlFor="county">County</label>
+              <input id="county" name="county" onChange={handleChange} required />
+            </div>
+          </div>
+          <div className="row">
+            <div className="field">
+              <label htmlFor="farmName">Farm name (optional)</label>
+              <input id="farmName" name="farmName" onChange={handleChange} />
+            </div>
+            <div className="field">
+              <label htmlFor="produce">What do you grow or keep?</label>
+              <input id="produce" name="produce" onChange={handleChange} />
+            </div>
+          </div>
+          {error && <p className="err">{error}</p>}
+          <button type="submit" className="btn">Create farmer account</button>
+        </form>
+      </div>
+    </main>
   );
 }
