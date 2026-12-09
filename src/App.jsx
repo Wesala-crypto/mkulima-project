@@ -1,4 +1,5 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {useNavigate} from 'react-router-dom';
 import {createEngine} from './engine.js';
 import {CATS,DATA,STEPS} from './data.js';
 const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,6 +46,7 @@ function HowItWorks({sref}){
   </div></section>}
 
 export default function App(){
+ const navigate=useNavigate();
  const [entered,setEntered]=useState(false),[sel,setSel]=useState(0),[shown,setShown]=useState(0),[out,setOut]=useState(false),[act,setAct]=useState(0);
  const [auto,setAuto]=useState(!RM),[flt,setFlt]=useState(-1),[cart,setCart]=useState({}),[modal,setModal]=useState(null),[msg,setMsg]=useState(''),[bump,setBump]=useState(false);
  const eng=useRef(),R={gl:useRef(),hero:useRef(),pin:useRef(),shop:useRef(),join:useRef(),stage:useRef(),rev:useRef(),grid:useRef(),cat:useRef(),ind:useRef(),cartB:useRef(),dlg:useRef()},linkR=useRef([]);
@@ -57,7 +59,7 @@ export default function App(){
  useEffect(()=>{if(!count)return;setBump(true);const t=setTimeout(()=>setBump(false),300);return()=>clearTimeout(t)},[count]);
  useEffect(()=>{const d=R.dlg.current;if(modal&&!d.open)d.showModal()},[modal]);
  const openModal=(title,body)=>setModal({title,body});
- const farmer=()=>openModal('Sell on Mkulima',<><p>Seller registration isn’t connected in this demo, so nothing is submitted and no account is created.</p><p>Replace this with your real sign-up destination.</p></>);
+  const farmer=()=>navigate('/farmer-signup');
  const addCart=(d,card)=>{const done=()=>{setCart(c=>({...c,[d.id]:(c[d.id]||0)+1}));setMsg(`${d.name} added to demo cart. ${count+1} item${count?'s':''}.`)};
   const em=card.querySelector('.em');if(RM||getComputedStyle(em).opacity<.5){done();return}
   const a=em.getBoundingClientRect(),b=R.cartB.current.getBoundingClientRect(),c=em.cloneNode(true);
