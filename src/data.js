@@ -2,7 +2,7 @@ export const CATS=[['Fresh Produce','#82AD72'],['Grains & Cereals','#D8B46A'],['
 
 /* DEMO DATA: replace with real listings */
 // Builds listings for one category: row(categoryNumber, idPrefix, [[name, emoji, location?], ...])
-const row=(cat,pre,list)=>list.map(([name,e,loc='Demo location'],i)=>({id:pre+(i+1),name,cat,seller:'Demo Seller',loc,e}));
+const row=(cat,pre,list)=>list.map(([name,e,img],i)=>({id:pre+(i+1),name,cat,seller:'Demo Seller',loc:'Demo location',e,img:img?'/assets/'+img:undefined}));
 
 export const DATA=[
 {id:'p1',name:'Fresh Tomatoes',cat:0,seller:'Demo Farm A',loc:'Nakuru',e:'🍅',img:'/assets/tomatoes.jpg'},
@@ -13,12 +13,12 @@ export const DATA=[
 {id:'p6',name:'Free-range Chickens',cat:3,seller:'Demo Farm F',loc:'Demo location',e:'🐔',img:'/assets/free-range-chickens.webp'},
 
 ...row(0,'f',[
-['Apples','🍎'],['Bananas','🍌'],['Oranges','🍊'],['Mangoes','🥭'],['Pineapples','🍍'],
-['Watermelons','🍉'],['Grapes','🍇'],['Strawberries','🍓'],['Avocados','🥑'],['Papayas','🍈'],
-['Passion fruit','🟣'],['Guavas','🍐'],['Pawpaws','🍈'],['Lemons','🍋'],['Limes','🍋'],
-['Coconuts','🥥'],['Pears','🍐'],['Peaches','🍑'],['Cherries','🍒'],['Blueberries','🫐'],
-['Kiwi fruit','🥝'],['Pomegranates','🍎'],['Dates','🌴'],['Jackfruit','🍈'],['Lychees','🍒'],
-['Tamarind','🌰'],['Dragon fruit','🌵'],['Plums','🍑']
+['Apples','🍎','fresh-apples.webp'],['Bananas','🍌','fresh-bananas.webp'],['Oranges','🍊','fresh_oranges.webp'],['Mangoes','🥭','mango-fruits.webp'],['Pineapples','🍍','fresh-pineapples.webp'],
+['Watermelons','🍉','fresh-watermelon-fruits.webp'],['Grapes','🍇','fresh-grapes.webp'],['Strawberries','🍓','fresh-ripe-strawberries.webp'],['Avocados','🥑','fresh-avocado.webp'],['Papayas','🍈','fresh-papayas.webp'],
+['Passion fruit','🟣','fresh-purple-passion-fruits.webp'],['Guavas','🍐','fresh-red-guavas.webp'],['Pawpaws','🍈','pawpaw-ripe-fruit.webp'],['Lemons','🍋','fresh-ripe-lemons.webp'],['Limes','🍋','fresh-lime.webp'],
+['Coconuts','🥥','fresh-green-coconuts.webp'],['Pears','🍐','fresh-pears.webp'],['Peaches','🍑','fresh-peaches.webp'],['Cherries','🍒','fresh-cherry-fruits.webp'],['Blueberries','🫐','fresh-blueberries.webp'],
+['Kiwi fruit','🥝','fresh-kiwi-fruit.webp'],['Pomegranates','🍎','fresh-and-juicy-pomegranates.webp'],['Dates','🌴','Dates.webp'],['Jackfruit','🍈','fresh-jackfruit.webp'],['Lychees','🍒','fresh-lychee.webp'],
+['Tamarind','🌰','fresh-tamarind.webp'],['Dragon fruit','🌵','dragon-fruit.webp'],['Plums','🍑','fresh-plums.webp']
 ]),
 
 ...row(1,'g',[
