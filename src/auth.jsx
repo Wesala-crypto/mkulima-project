@@ -1,22 +1,147 @@
-import {createContext,useContext,useState,useCallback} from 'react';
-/* TEMPORARY demo accounts: stored only in this browser (localStorage). Replace with Supabase later; pages call signup/login/logout and need no changes. */
-const Ctx=createContext(null),USERS='mk_users',SESSION='mk_session';
-const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
-const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-async function hash(email,pw){const s=email+':'+pw+':mkulima';
- try{if(crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}
- return 'b64:'+btoa(unescape(encodeURIComponent(s)))}
-const safe=({pass,...u})=>u;
-export function AuthProvider({children}){
- const [user,setUser]=useState(()=>{const id=read(SESSION,null);if(!id)return null;const u=read(USERS,[]).find(x=>x.id===id);return u?safe(u):null});
- const signup=useCallback(async f=>{const email=f.email.trim().toLowerCase(),users=read(USERS,[]);
-  if(users.some(u=>u.email===email))return {ok:false,error:'An account with this email already exists. Log in instead.'};
-  const u={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),role:f.role,name:f.name.trim(),email,phone:f.phone.trim(),county:f.county.trim(),farmName:(f.farmName||'').trim(),produce:(f.produce||'').trim(),pass:await hash(email,f.password),created:new Date().toISOString()};
-  if(!write(USERS,[...users,u])||!write(SESSION,u.id))return {ok:false,error:'Could not save your account in this browser. Turn off private browsing and try again.'};
-  setUser(safe(u));return {ok:true}},[]);
- const login=useCallback(async(emailRaw,password)=>{const email=emailRaw.trim().toLowerCase(),u=read(USERS,[]).find(x=>x.email===email);
-  if(!u||u.pass!==await hash(email,password))return {ok:false,error:'Wrong email or password.'};
-  write(SESSION,u.id);setUser(safe(u));return {ok:true}},[]);
- const logout=useCallback(()=>{try{localStorage.removeItem(SESSION)}catch(e){}setUser(null)},[]);
- return <Ctx.Provider value={{user,signup,login,logout}}>{children}</Ctx.Provider>}
-export const useAuth=()=>useContext(Ctx);
+
+import {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useEffect
+} from 'react';
+
+const Ctx = createContext(null);
+const API = 'http://localhost:5000/api/auth';
+const SESSION = 'mk_session';
+
+// Save the authenticated user in a consistent frontend format
+const formatUser = (user) => ({
+  id: user.id || user._id,
+  name: user.fullName || user.name,
+  fullName: user.fullName || user.name,
+  email: user.email,
+  phone: user.phone,
+  county: user.county || '',
+  farmName: user.farmName || '',
+  produce: user.produce || '',
+  role: user.role
+});
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+
+  // Restore the login session when the website opens
+  useEffect(() => {
+    const restoreSession = async () => {
+      const token = localStorage.getItem(SESSION);
+
+      if (!token) return;
+
+      try {
+        const response = await fetch(`${API}/me`, {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) {
+          localStorage.removeItem(SESSION);
+          return;
+        }
+
+        const data = await response.json();
+        setUser(formatUser(data.user));
+
+      } catch (error) {
+        console.error('Session restoration failed:', error);
+      }
+    };
+
+    restoreSession();
+  }, []);
+
+  // REGISTER A NEW FARMER
+  const signup = useCallback(async (f) => {
+    try {
+      const response = await fetch(`${API}/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          fullName: f.name,
+          email: f.email,
+          phone: f.phone,
+          county: f.county,
+          farmName: f.farmName || '',
+          produce: f.produce || '',
+          password: f.password
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        return {
+          ok: false,
+          error: data.message || 'Registration failed.'
+        };
+      }
+
+      localStorage.setItem(SESSION, data.token);
+      setUser(formatUser(data.user));
+
+      return { ok: true };
+
+    } catch (error) {
+      return {
+        ok: false,
+        error: 'Unable to connect to the server. Please try again.'
+      };
+    }
+  }, []);
+
+  // LOGIN EXISTING USER
+  const login = useCallback(async (email, password) => {
+    try {
+      const response = await fetch(`${API}/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        return {
+          ok: false,
+          error: data.message || 'Login failed.'
+        };
+      }
+
+      localStorage.setItem(SESSION, data.token);
+      setUser(formatUser(data.user));
+
+      return { ok: true };
+
+    } catch (error) {
+      return {
+        ok: false,
+        error: 'Unable to connect to the server. Please try again.'
+      };
+    }
+  }, []);
+
+  // LOG OUT
+  const logout = useCallback(() => {
+    localStorage.removeItem(SESSION);
+    setUser(null);
+  }, []);
+
+  return (
+    <Ctx.Provider value={{ user, signup, login, logout }}>
+      {children}
+    </Ctx.Provider>
+  );
+}
+
+export const useAuth = () => useContext(Ctx);
