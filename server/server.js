@@ -10,6 +10,9 @@ const connectDB = require('./db');
 // Import authentication routes
 const authRoutes = require('./routes/authRoutes');
 
+// Import product post routes
+const postRoutes = require('./routes/postRoutes');
+
 // Initialize Express application
 const app = express();
 
@@ -19,6 +22,9 @@ app.use(express.json());
 
 // Authentication routes
 app.use('/api/auth', authRoutes);
+
+// Product post routes
+app.use('/api/posts', postRoutes);
 
 // Test endpoint
 app.get('/', (req, res) => {
